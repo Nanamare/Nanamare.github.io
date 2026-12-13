@@ -4,5 +4,20 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+안녕하세요. Software Engineer Lucas입니다.
+
+사용자에게 어떤 변화가 도움이 될지 가설을 세우고, 실제 사용 데이터를 통해 확인하는 일을 좋아합니다.
+
+KT 하이텔에서 안드로이드 앱 개발을 시작했습니다. 이후 스타트업을 거쳐 코인원 트랜스퍼와 매스프레소의 서비스 조직에서 사용자에게 필요한 기능을 개발하고 개선했습니다. 지금은 당근에서 일하고 있으며, 디자인 시스템 조직과 모바일실에서 플랫폼 업무를 맡고 있습니다.
+
+동료들과 문제를 정의하고, 해결에 필요한 것을 직접 만드는 빌더입니다. 안드로이드 앱을 개발했고, 운영 도구가 필요할 때는 서버와 어드민도 만들었습니다. 동료들과 어떤 문제부터 풀지 정하고, 해결책이 실제로 도움이 됐는지 확인하기 위해 PM을 맡기도 했습니다. 요즘은 AI에 어떤 일을 맡길 수 있고, 그 결과를 어떻게 검증할 수 있는지 고민하고 있습니다.
+
+2017년에 제가 작성한 코드를 다른 개발자들에게 보여주고 의견을 듣고 싶어서 블로그를 시작했습니다. 일하다 궁금해서 찾아본 내용이나 직접 해보면서 배운 것을 여기에 정리합니다. 가끔 책을 읽고 든 생각도 남깁니다.
+
+### 발표와 인터뷰
+
+- [AI는 점점 잘하는데, 어디까지 맡겨도 될까요? (2026 당근 빌더 밋업)](https://www.youtube.com/watch?v=PQBryacMZbo)
+- [Accessibility in Android (DroidKnights 2024)](https://www.youtube.com/watch?v=NXPDo7OEFic)
+- [앱 데브매칭으로 매스프레소 앱 개발자가 된 루카스 이야기 (프로그래머스 인터뷰)](https://prgms.tistory.com/50)
+
+[LinkedIn](https://www.linkedin.com/in/hyunsung-shin-224956188/)
