@@ -123,4 +123,4 @@ public static void main(String[] args) {
 
 ![HashMap에서 객체 비교 결과](/assets/img/posts/2017-05-01-java-object-comparison.png)
 
-참고: [skylit.tistory.com/35](http://skylit.tistory.com/35)
+참고: [skylit.tistory.com/35](https://skylit.tistory.com/35)
