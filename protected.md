@@ -2,6 +2,8 @@
 layout: page
 title: 내 보호글
 permalink: /protected/
+analytics: false
+referrer_policy: no-referrer
 ---
 
 <div id="protected-reader" data-source="{{ '/assets/protected/' | relative_url }}">
