@@ -54,6 +54,34 @@
     </ul>
   </nav>
 
+  {% assign visitors = site.data.visitors %}
+  <section
+    class="sidebar-visitors w-100"
+    aria-label="방문자 수"
+    data-visitors-url="{{ '/assets/data/visitors.json' | relative_url }}"
+    {% if visitors.updated_at_kst %}
+      title="GA4 기준 업데이트: {{ visitors.updated_at_kst }}"
+    {% else %}
+      title="GA4 연동 후 매시간 자동 갱신됩니다"
+    {% endif %}
+  >
+    <div class="visitor-card">
+      <div class="visitor-stat">
+        <span class="visitor-label">TODAY</span>
+        <span class="visitor-value" data-visitor-today>
+          {%- if visitors.configured and visitors.today != nil -%}{{ visitors.today }}{%- else -%}-{%- endif -%}
+        </span>
+      </div>
+      <span class="visitor-divider" aria-hidden="true"></span>
+      <div class="visitor-stat">
+        <span class="visitor-label">TOTAL</span>
+        <span class="visitor-value" data-visitor-total>
+          {%- if visitors.configured and visitors.total != nil -%}{{ visitors.total }}{%- else -%}-{%- endif -%}
+        </span>
+      </div>
+    </div>
+  </section>
+
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
     {% unless site.theme_mode %}
       <button type="button" class="mode-toggle btn" aria-label="Switch Mode">
@@ -109,3 +137,46 @@
   <!-- .sidebar-bottom -->
 </aside>
 <!-- #sidebar -->
+
+<script>
+  (function () {
+    var root = document.querySelector('.sidebar-visitors');
+    if (!root) return;
+
+    var todayEl = root.querySelector('[data-visitor-today]');
+    var totalEl = root.querySelector('[data-visitor-total]');
+    var formatCount = function (value) {
+      return typeof value === 'number' && Number.isFinite(value)
+        ? value.toLocaleString('ko-KR')
+        : '-';
+    };
+
+    var applyInitialFormat = function (el) {
+      if (!el) return;
+      var raw = el.textContent.trim();
+      if (/^\d+$/.test(raw)) {
+        el.textContent = Number(raw).toLocaleString('ko-KR');
+      }
+    };
+
+    applyInitialFormat(todayEl);
+    applyInitialFormat(totalEl);
+
+    var url = root.getAttribute('data-visitors-url');
+    if (!url || typeof fetch !== 'function') return;
+
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (data) {
+        if (!data || !data.configured) return;
+        if (todayEl) todayEl.textContent = formatCount(data.today);
+        if (totalEl) totalEl.textContent = formatCount(data.total);
+        if (data.updated_at_kst) {
+          root.setAttribute('title', 'GA4 기준 업데이트: ' + data.updated_at_kst);
+        }
+      })
+      .catch(function () {});
+  })();
+</script>

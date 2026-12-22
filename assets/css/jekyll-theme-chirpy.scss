@@ -4,3 +4,60 @@
 @import 'main';
 
 /* append your custom style below */
+
+#sidebar {
+  .sidebar-visitors {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .visitor-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.65rem 0.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--sidebar-btn-bg);
+    border: 1px solid var(--sidebar-border-color);
+  }
+
+  .visitor-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .visitor-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--sidebar-muted-color);
+    opacity: 0.85;
+  }
+
+  .visitor-value {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--sidebar-active-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visitor-divider {
+    width: 1px;
+    height: 1.8rem;
+    background-color: var(--sidebar-border-color);
+  }
+}
+
+@media all and (min-width: 1650px) {
+  #sidebar {
+    .sidebar-visitors {
+      padding-left: 2.75rem;
+      padding-right: 2.75rem;
+    }
+  }
+}

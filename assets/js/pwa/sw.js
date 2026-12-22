@@ -21,7 +21,7 @@ function verifyDomain(url) {
 
 function isExcluded(url) {
   for (const item of denyUrls) {
-    if (url === item) {
+    if (url === item || url.startsWith(`${item}?`)) {
       return true;
     }
   }
