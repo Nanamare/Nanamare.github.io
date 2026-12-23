@@ -57,8 +57,10 @@
           }
         };
 
-        const giscus = document.querySelector(iframe).contentWindow;
-        giscus.postMessage({ giscus: message }, origin);
+        const iframeEl = document.querySelector(iframe);
+        if (iframeEl && iframeEl.contentWindow) {
+          iframeEl.contentWindow.postMessage({ giscus: message }, origin);
+        }
       }
     });
   })();

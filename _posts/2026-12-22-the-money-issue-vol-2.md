@@ -2,7 +2,7 @@
 title: "THE MONEY ISSUE Vol. 2 - 초보 엄마아빠의 인생 계획"
 date: 2026-12-22 22:55:00 +0900
 categories: ["한달에 교양 책 한권"]
-tags: []
+tags: ["독서","재테크","금융","토스","육아"]
 ---
 
 ![THE MONEY ISSUE Vol. 2](/assets/img/posts/2026-12-22-the-money-issue-vol-2.jpg)
