@@ -44,6 +44,8 @@ social:
     # - https://www.linkedin.com/in/username
 
 google_site_verification: # fill in to your verification string
+naver_site_verification: # fill in to your Naver Search Advisor verification string
+bing_site_verification: # fill in to your Bing Webmaster verification string
 
 # ↑ --------------------------
 # The end of `jekyll-seo-tag` settings

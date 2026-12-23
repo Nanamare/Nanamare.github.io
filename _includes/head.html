@@ -39,6 +39,10 @@
     {% endunless %}
   {% endif %}
 
+  {% if site.twitter.username == empty or site.twitter.username == nil %}
+    {% assign seo_tags = seo_tags | remove: '<meta name="twitter:site" content="@" />' %}
+  {% endif %}
+
   {{ seo_tags }}
 
   <title>

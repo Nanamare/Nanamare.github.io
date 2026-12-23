@@ -4,6 +4,8 @@ title: 내 보호글
 permalink: /protected/
 analytics: false
 referrer_policy: no-referrer
+noindex: true
+sitemap: false
 ---
 
 <div id="protected-reader" data-source="{{ '/assets/protected/' | relative_url }}">

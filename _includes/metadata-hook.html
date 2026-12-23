@@ -1,1 +1,28 @@
-<!-- A placeholder to allow defining custom metadata -->
+<!-- Custom SEO metadata -->
+{% if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+{% endif %}
+
+{% if site.naver_site_verification != empty and site.naver_site_verification %}
+  <meta name="naver-site-verification" content="{{ site.naver_site_verification | escape }}">
+{% endif %}
+
+{% if site.bing_site_verification != empty and site.bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">
+{% endif %}
+
+{% unless page.image %}
+  {% assign fallback_og_image = page.seo_image | default: site.social_preview_image | default: site.avatar %}
+  {% if fallback_og_image != empty and fallback_og_image %}
+    {% capture og_image_url %}
+      {%- if fallback_og_image contains '://' -%}
+        {{ fallback_og_image }}
+      {%- else -%}
+        {{ fallback_og_image | absolute_url }}
+      {%- endif -%}
+    {% endcapture %}
+    {% assign og_image_url = og_image_url | strip %}
+    <meta property="og:image" content="{{ og_image_url | escape }}">
+    <meta name="twitter:image" content="{{ og_image_url | escape }}">
+  {% endif %}
+{% endunless %}
