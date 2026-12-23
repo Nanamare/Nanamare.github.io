@@ -7,7 +7,7 @@ tags: []
 
 ![THE MONEY ISSUE Vol. 2](/assets/img/posts/2026-12-22-the-money-issue-vol-2.jpg)
 
-토스에서 만든 머니 & 라이프스타일 매거진, *THE MONEY ISSUE Vol. 2 - 초보 엄마아빠의 인생 계획*을 읽었다.
+토스에서 만든 머니 앤 라이프스타일 매거진, *THE MONEY ISSUE Vol. 2 - 초보 엄마아빠의 인생 계획*을 읽었다.
 
 금융 상식 관련 책을 읽을 때마다 느끼는 건, 결국 **행동이 90%**인 것 같다.
 
