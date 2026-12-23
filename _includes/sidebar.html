@@ -35,13 +35,93 @@
       </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
-        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
-          <a href="{{ tab.url | relative_url }}" class="nav-link">
-            <i class="fa-fw {{ tab.icon }}"></i>
-            {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+        {% assign is_categories_tab = false %}
+        {% if tab.layout == 'categories' %}
+          {% assign is_categories_tab = true %}
+        {% endif %}
+        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}{% if is_categories_tab %} nav-item-categories{% endif %}">
+          {% if is_categories_tab %}
+            <div class="sidebar-tab-row">
+              <a href="{{ tab.url | relative_url }}" class="nav-link flex-grow-1">
+                <i class="fa-fw {{ tab.icon }}"></i>
+                {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+                <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+              </a>
+              <button
+                type="button"
+                class="category-toggle-btn"
+                data-bs-toggle="collapse"
+                data-bs-target="#sidebar-categories"
+                aria-expanded="true"
+                aria-controls="sidebar-categories"
+                aria-label="카테고리 목록 접기/펼치기"
+              >
+                <i class="fas fa-angle-down fa-fw"></i>
+              </button>
+            </div>
 
-            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
-          </a>
+            {% assign sort_categories = site.categories | sort %}
+            <ul id="sidebar-categories" class="sidebar-category-list collapse show">
+              {% for category in sort_categories %}
+                {% assign category_name = category | first %}
+                {% assign posts_of_category = category | last %}
+                {% assign first_post = posts_of_category | first %}
+
+                {% if category_name == first_post.categories[0] %}
+                  {% assign sub_categories = '' | split: '' %}
+                  {% for post in posts_of_category %}
+                    {% assign second_category = post.categories[1] %}
+                    {% if second_category %}
+                      {% unless sub_categories contains second_category %}
+                        {% assign sub_categories = sub_categories | push: second_category %}
+                      {% endunless %}
+                    {% endif %}
+                  {% endfor %}
+                  {% assign sub_categories = sub_categories | sort %}
+                  {% assign sub_categories_size = sub_categories | size %}
+                  {% assign top_posts_size = site.categories[category_name] | size %}
+                  {% capture _category_raw_url %}/categories/{{ category_name | slugify }}/{% endcapture %}
+                  {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
+
+                  <li class="sidebar-category-item">
+                    <a
+                      href="{{ _category_url | relative_url }}"
+                      class="sidebar-category-link{% if page.url == _category_url or page.url == _category_raw_url %} active{% endif %}"
+                    >
+                      <span class="sidebar-category-name">{{ category_name }}</span>
+                      <span class="sidebar-category-count">{{ top_posts_size }}</span>
+                    </a>
+
+                    {% if sub_categories_size > 0 %}
+                      <ul class="sidebar-subcategory-list">
+                        {% for sub_category in sub_categories %}
+                          {% assign sub_posts_size = site.categories[sub_category] | size %}
+                          {% capture _sub_ctg_raw_url %}/categories/{{ sub_category | slugify }}/{% endcapture %}
+                          {% capture _sub_ctg_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
+                          <li class="sidebar-subcategory-item">
+                            <a
+                              href="{{ _sub_ctg_url | relative_url }}"
+                              class="sidebar-category-link sidebar-subcategory-link{% if page.url == _sub_ctg_url or page.url == _sub_ctg_raw_url %} active{% endif %}"
+                            >
+                              <span class="sidebar-category-name">{{ sub_category }}</span>
+                              <span class="sidebar-category-count">{{ sub_posts_size }}</span>
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <a href="{{ tab.url | relative_url }}" class="nav-link">
+              <i class="fa-fw {{ tab.icon }}"></i>
+              {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+
+              <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+            </a>
+          {% endif %}
         </li>
         <!-- .nav-item -->
       {% endfor %}

@@ -12,6 +12,100 @@
     object-fit: cover;
   }
 
+  .nav-item-categories {
+    .sidebar-tab-row {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .category-toggle-btn {
+      border: 0;
+      background: transparent;
+      color: var(--sidebar-muted-color);
+      padding: 0.35rem 0.45rem;
+      border-radius: 0.5rem;
+      line-height: 1;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        color: var(--sidebar-active-color);
+        background-color: var(--sidebar-hover-bg);
+      }
+
+      i {
+        transition: transform 0.2s ease;
+      }
+
+      &.collapsed i {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+
+  ul.sidebar-category-list {
+    list-style: none;
+    margin: 0.2rem 0 0.45rem;
+    padding: 0 0 0 0.65rem;
+  }
+
+  .sidebar-category-item {
+    margin: 0.1rem 0;
+  }
+
+  a.sidebar-category-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--sidebar-muted-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: var(--sidebar-active-color);
+      background-color: var(--sidebar-hover-bg);
+    }
+
+    &.active {
+      color: var(--sidebar-active-color);
+      background-color: var(--sidebar-hover-bg);
+      font-weight: 600;
+    }
+  }
+
+  .sidebar-category-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sidebar-category-count {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  ul.sidebar-subcategory-list {
+    list-style: none;
+    margin: 0.1rem 0 0.25rem 0.75rem;
+    padding: 0 0 0 0.55rem;
+    border-left: 1px solid var(--sidebar-border-color);
+  }
+
+  .sidebar-subcategory-item {
+    margin: 0.08rem 0;
+  }
+
+  a.sidebar-subcategory-link {
+    font-size: 0.78rem;
+    padding: 0.24rem 0.55rem;
+  }
+
   .sidebar-visitors {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
